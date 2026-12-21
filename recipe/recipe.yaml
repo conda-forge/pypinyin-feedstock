@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: pypinyin
-  version: 0.55.0
+  version: "0.56.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/pypinyin-${{ version }}.tar.gz
-  sha256: b5711b3a0c6f76e67408ec6b2e3c4987a3a806b7c528076e7c7b86fcf0eaa66b
+  sha256: 777702eddb51da64b32872c21690df48cbfbdacc1f0bb574881f589628e79a67
 
 build:
   number: 0
@@ -36,7 +36,9 @@ tests:
         - pypinyin.seg
         - pypinyin.style
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - requirements:
       run:
         - python ${{ python_min }}.*
